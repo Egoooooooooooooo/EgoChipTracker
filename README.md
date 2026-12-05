@@ -1,53 +1,25 @@
-# 德州筹码记录器
+# EgoChipTracker
 
-供线下使用实体扑克牌的朋友管理虚拟筹码。双击同目录的 `index.html` 即可使用，页面内含全部 HTML、CSS 和 JavaScript。游戏无需安装软件包、登录或连接互联网。
+**[Download EgoChipTracker (.zip) · 下载](https://github.com/Egoooooooooooooo/EgoChipTracker/archive/refs/heads/main.zip)**
 
-## 手机与局域网访问
+An offline chip tracker for Texas Hold’em with real cards.
 
-若电脑已安装 Python 3，可在本项目目录的 macOS 终端执行以下命令。这会将网页复制到单独的临时目录，只向局域网提供这个 HTML 文件。
+## How to play
 
-```sh
-chipdesk_dir="$(mktemp -d)"
-cp index.html "$chipdesk_dir/"
-python3 -m http.server 8000 --bind 0.0.0.0 --directory "$chipdesk_dir"
-```
+1. Download and unzip the file, then open `index.html` in your browser.
+2. Enter the players in clockwise order, set the starting chips and blinds, then click **开始游戏** (Start game).
+3. Record each player’s action. At showdown, select the winner or winners for each pot.
 
-电脑打开 [本机网页](http://localhost:8000/)。手机或 iPad 连接同一 Wi-Fi，在浏览器输入 `http://电脑的局域网IP:8000/`，将中文部分替换为电脑 Wi-Fi 设置中显示的 IPv4 地址。使用结束后，在终端按 Control+C 停止服务。
+## 中文玩法
 
-选一台设备作为全桌的记分台。各设备、浏览器和访问地址有各自的存档。切换设备或在本地文件与 HTTP 之间切换时，用「存档管理」导出并导入 JSON。
+用实体扑克牌玩德州扑克，用网页记录筹码和下注。
 
-## 开局与操作
+1. 点击顶部链接下载并解压，用浏览器打开 `index.html`，即可离线使用。
+2. 按顺时针顺序填写玩家，设置起始筹码和盲注，点击 **开始游戏**。
+3. 依次记录每位玩家的行动。摊牌时，为每个底池选择赢家，平局可选多人。
 
-1. 初始提供 6 个可编辑座位，按实际顺时针顺序排列，可调整到 2～10 人。「应用到全部」会统一各席的起始筹码。
-2. 选择锦标赛或常规赛，设置盲注、前注及升盲规则。「开始游戏」会随机选取首局庄位并扣注。
-3. 按高亮玩家依次行动。下注框填写该玩家希望达到的**本轮总额**，下方显示实际扣除数量。可按回车提交。全下需确认。
-4. 摊牌时为各底池分别选择赢家，可多选平分。确认后查看各席投入、收入和净盈亏，再按「开始下一局」。常规赛可在此时补充筹码，允许重购的锦标赛可为淘汰玩家重购。
-5. 可在行动记录中按手牌查看账目。撤销支持多步回退。跨手牌、已结算的手牌、清档、导入覆盖及重置都需确认。
+## License / 许可
 
-## 计时与存档
+Code and documentation use the [MIT License](LICENSE). The corner photo may be shared with this project. Separate use as a product or brand icon requires the owner’s permission.
 
-锦标赛按实际经过时间计算等级。正在进行的手牌沿用开局盲注，下局一次应用已到达的等级。盲注按初始值乘以累计倍率计算，半筹码向上取整。为维持精确的筹码账目，全桌总量和单项盲注的上限为一万亿。
-
-比赛可以手动暂停，暂停期间仍可操作手牌。游戏会在操作后、运行计时期间以及页面正常关闭时保存。重新打开后恢复到最后一次成功保存的时刻，默认暂停。可通过比赛用时旁的播放按钮继续。
-
-若浏览器限制本地存储或容量已满，页面会提示，可继续操作并导出 JSON 备份。导入时会验证牌局、手牌报告、赢家资格、筹码总量及撤销快照。
-
-## 复跑规则测试
-
-开发测试文件是 `tests.mjs`，直接从 `index.html` 读取生产规则、计时和存档代码。在已安装现代 Node.js 的机器上执行下列命令，无需安装测试包。
-
-```sh
-node --test tests.mjs
-```
-
-测试包括行动顺序、短码全下、累计重新开放加注权、主池与多边池、奇数筹码、重购、升盲、存档和跨局撤销。固定随机种子的 18,000 手牌还会逐步核对筹码守恒，并独立计算每个底池的金额与获奖资格。
-
-运行 `node tests-layout.mjs` 可复查 2～10 人的桌面、平板和手机布局，以及触控和鼠标操作。此项开发测试使用 Node.js 22 或更新版本与本机 Chrome，自动启用独立的临时浏览器配置和本地 HTTP 服务。测试结束后会清理临时配置。
-
-本桌采用无限注的完整加注标准。多个不足额全下可以累计重新开放已行动玩家的加注权，具体取决于该玩家上次行动后需要面对的增量。参见 [Poker TDA 的重新开放下注规则](https://www.pokertda.com/view-poker-tda-rules/)。
-
-## 许可
-
-项目代码与文档采用 MIT 许可证，授权条款见 [LICENSE](LICENSE)。
-
-页面右下角内嵌的个人照片单独授权，可作为本项目的一部分复制和分发。将该照片独立用作产品标识或品牌标识，须取得所有者许可。
+代码和文档采用 [MIT 许可证](LICENSE)。右下角的照片可随项目分发，单独用作产品或品牌图标须取得所有者许可。
