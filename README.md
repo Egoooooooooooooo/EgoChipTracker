@@ -7,7 +7,7 @@ Track chips and bets in your browser while playing Texas Hold’em with real car
 ## How to play
 
 1. Open the tracker and enter the players in clockwise seating order.
-2. Set the starting chips and blinds, then tap **开始游戏** (Start game).
+2. Set the starting chips and blinds, then tap **Start game**.
 3. Record each player’s action. At showdown, select the winner or winners for each pot.
 
 ## 中文玩法
